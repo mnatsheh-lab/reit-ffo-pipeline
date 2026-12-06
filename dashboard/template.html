@@ -206,7 +206,11 @@ table.metrics tbody tr { cursor: pointer; }
 table.metrics tbody tr:hover { background: var(--accent-soft); }
 .weights { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 4px 0 12px; font-size: 0.85rem; }
 .weights label { display: inline-flex; gap: 6px; align-items: center; }
-.weights select { font: inherit; padding: 2px 4px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); }
+.weights input { font: inherit; font-variant-numeric: tabular-nums; width: 4.2em; padding: 3px 4px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--ink); text-align: right; }
+.weights .pctsign { color: var(--muted); margin-left: -2px; }
+.weights .total { font-weight: 600; }
+.weights .total.off { color: var(--warn); }
+.weights button { font: inherit; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--accent); cursor: pointer; }
 table.score td.sc { white-space: nowrap; }
 table.score .bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 8px; }
 table.score td.pil { font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -702,9 +706,21 @@ const SC_METRICS = {
   interest_coverage: ["Interest coverage", "Balance sheet", true], debt_to_assets: ["Debt to assets", "Balance sheet", false],
   payout: ["Dividend payout", "Dividend safety", false], definition_gap: ["Definition gap", "Earnings quality", false],
 };
-const WKEY = "ffo-weights-v1";
-let weights = Object.fromEntries(PILLARS.map((p) => [p, 1]));
-try { const w = JSON.parse(localStorage.getItem(WKEY) || "null"); if (w) weights = { ...weights, ...w }; } catch (e) {}
+const WKEY = "ffo-weights-v2";        // percentage weights per pillar
+const EQUAL = Object.fromEntries(PILLARS.map((p) => [p, 25]));
+let weights = { ...EQUAL };
+try { const w = JSON.parse(localStorage.getItem(WKEY) || "null"); if (w) PILLARS.forEach((p) => { if (Number.isFinite(w[p]) && w[p] >= 0) weights[p] = w[p]; }); } catch (e) {}
+const wTotal = () => PILLARS.reduce((a, p) => a + weights[p], 0);
+function weightsUI() {   // built once, so typing in a box is never interrupted by a redraw
+  $("weights").innerHTML = `<span class="eyebrow">Weights</span>` + PILLARS.map((p) =>
+    `<label>${p} <input type="number" inputmode="decimal" min="0" max="100" step="5" data-p="${p}" value="${weights[p]}" aria-label="${p} weight, percent"><span class="pctsign">%</span></label>`).join("") +
+    `<span class="total" id="w-total" role="status"></span><button type="button" id="w-equal">Equal (25% each)</button>`;
+}
+function weightsTotal() {
+  const t = wTotal(), el = $("w-total");
+  el.className = "total" + (Math.abs(t - 100) > 0.01 ? " off" : "");
+  el.textContent = t === 0 ? "Total 0%: set at least one weight" : Math.abs(t - 100) > 0.01 ? `Total ${+t.toFixed(1)}%: scaled to 100%` : "Total 100%";
+}
 const backQ = (q, n) => { const i = Number(q.slice(0, 4)) * 4 + Number(q.slice(5)) - 1 - n; return Math.floor(i / 4) + "Q" + (i % 4 + 1); };
 function scWindow(have, end, n = 4, look = 4) {
   for (let s = 0; s <= look; s++) {
@@ -762,10 +778,23 @@ function scorecard() {
   const cell = (v) => v == null ? `<td class="pil na">–</td>` : `<td class="pil">${v.toFixed(0)}</td>`;
   $("score-table").innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">REIT</th><th scope="col">Score</th>${PILLARS.map((p) => `<th scope="col">${p}</th>`).join("")}${Object.values(SC_METRICS).map(([l]) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>` +
     order.map((t, i) => `<tr data-t="${t}" aria-current="${t === state.ticker}"><td>${i + 1}</td><td><b>${t}</b></td><td class="sc"><span class="bar" style="width:${(sc[t].overall * 0.6).toFixed(0)}px"></span>${sc[t].overall.toFixed(0)}</td>${PILLARS.map((p) => cell(sc[t].p[p])).join("")}${Object.keys(SC_METRICS).map((k) => `<td${raw[t][k] == null ? ' class="na"' : ""}>${f(k, raw[t][k])}</td>`).join("")}</tr>`).join("") + "</tbody>";
-  $("score-note").textContent = `${order.length} REITs reporting in ${qLabel(end)}, trailing four quarters. Each metric is scored 0–100 within this group (best = 100), averaged into pillars, then weighted. FFO figures follow your rules (${metric("core")}); growth is the median year-over-year quarterly change, so one unusual quarter can't drive it.${used.includes("definition_gap") ? "" : " Earnings quality only scores once your rules differ from the companies' own."} A dash means the filings don't disclose it, or (definition gap) the company publishes no adjusted FFO.`;
-  $("weights").innerHTML = `<span class="eyebrow">Weights</span>` + PILLARS.map((p) => `<label>${p} <select data-p="${p}">${[0, 1, 2, 3].map((v) => `<option value="${v}"${weights[p] === v ? " selected" : ""}>${v}×</option>`).join("")}</select></label>`).join("");
+  $("score-note").textContent = `${order.length} REITs reporting in ${qLabel(end)}, trailing four quarters. Each metric is scored 0–100 within this group (best = 100) and averaged into pillars; the overall score combines the pillars by your percentage weights, scaling the rest up when a REIT has no score for a pillar. FFO figures follow your rules (${metric("core")}); growth is the median year-over-year quarterly change, so one unusual quarter can't drive it.${used.includes("definition_gap") ? "" : " Earnings quality only scores once your rules differ from the companies' own."} A dash means the filings don't disclose it, or (definition gap) the company publishes no adjusted FFO.`;
+  weightsTotal();
 }
-$("weights").addEventListener("change", (e) => { const sel = e.target.closest("select"); if (!sel) return; weights[sel.dataset.p] = Number(sel.value); try { localStorage.setItem(WKEY, JSON.stringify(weights)); } catch (err) {} scorecard(); });
+weightsUI();
+const saveWeights = () => { try { localStorage.setItem(WKEY, JSON.stringify(weights)); } catch (err) {} render(); };
+$("weights").addEventListener("input", (e) => {
+  const inp = e.target.closest("input"); if (!inp) return;
+  const v = Number(inp.value);
+  weights[inp.dataset.p] = Number.isFinite(v) ? Math.min(100, Math.max(0, v)) : 0;
+  saveWeights();
+});
+$("weights").addEventListener("click", (e) => {
+  if (!e.target.closest("#w-equal")) return;
+  weights = { ...EQUAL };
+  $("weights").querySelectorAll("input").forEach((i) => { i.value = weights[i.dataset.p]; });
+  saveWeights();
+});
 $("score-table").addEventListener("click", (e) => { const tr = e.target.closest("tbody tr"); if (tr) { state.ticker = tr.dataset.t; render(); } });
 
 // ---------- Summary, review status and provenance ----------
@@ -850,7 +879,7 @@ function scenarios(d) {
     <tr><td>AFFO per share</td><td>${ps(d.company_affo_ps)}</td>${td((v) => ps(v.affo))}</tr>
     <tr><td>Scorecard rank</td><td>–</td>${td((v) => v.rank)}</tr></tbody>`;
   $("scen-note").textContent = DEF.presets[cur]
-    ? "Change any rule to add a “Your rules” column. Ranks use equal weighting unless you changed the weights."
+    ? "Change any rule to add a “Your rules” column. Ranks use the scorecard’s current weights."
     : "Your rules beside the two standard starting points. Ranks use the scorecard’s current weights.";
 }
 
