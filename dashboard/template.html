@@ -1,4 +1,4 @@
-<title>Multifamily FFO Restated</title>
+<title>TrueCore REIT Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +46,14 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
 /* Header + selectors */
 header { display: grid; gap: 14px; }
 header p { margin: 0; color: var(--muted); max-width: 68ch; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand .word { font: 800 1.35rem/1 var(--f-body); letter-spacing: -0.02em; color: var(--ink); }
+.brand .word span { color: var(--accent); }
+.brand .tag { font-size: 0.82rem; color: var(--muted); border-left: 1px solid var(--rule); padding-left: 10px; }
+.limits ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 90ch; }
+.limits li { color: var(--ink); }
+.limits li b { font-weight: 600; }
 .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
 .field { display: grid; gap: 6px; }
 .field label, .field .label { font: 600 0.72rem var(--f-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
@@ -238,7 +246,10 @@ footer p { margin: 0; max-width: 90ch; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">REIT FFO Comparability Pipeline</div>
+    <div class="brand" aria-label="TrueCore">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="22" fill="#1d5b45"/><rect x="20" y="52" width="14" height="30" rx="3" fill="#fff"/><rect x="43" y="38" width="14" height="44" rx="3" fill="#fff"/><rect x="66" y="20" width="14" height="62" rx="3" fill="#fff" opacity=".35"/><rect x="66" y="40" width="14" height="42" rx="3" fill="#fff"/><rect x="14" y="35" width="72" height="5" rx="2.5" fill="#e0612b"/></svg>
+      <span class="word">True<span>Core</span></span><span class="tag">REIT earnings, restated on one standard</span>
+    </div>
     <h1>Multifamily FFO, restated on rules you choose</h1>
     <p>Pick a REIT and a quarter. Every figure below is taken from the company's own SEC filing, shown with its line-item name and page, and restated in code on the rules below. The page opens on each company's own adjustments (As reported); change how any type of adjustment is treated and every REIT and quarter restates instantly.</p>
     <div class="controls">
@@ -346,6 +357,18 @@ footer p { margin: 0; max-width: 90ch; }
       <span class="legend-row"><span class="key"><i class="reported"></i>Reported</span><span class="key"><i class="cons"></i><span id="grid-cons-label">Core FFO (restated)</span></span></span>
     </div>
     <div class="grid-reits" id="grid"></div>
+  </section>
+
+  <section class="panel limits" aria-labelledby="limits-title">
+    <div class="panel-head"><h2 id="limits-title">Limits, and when a professional should review</h2></div>
+    <ul>
+      <li><b>Screening tool, not investment advice.</b> Use it to compare companies and find questions to ask; confirm any figure in the linked filing before an investment decision, and have an analyst review flagged quarters.</li>
+      <li><b>Only what the earnings release discloses.</b> Choices made before FFO is calculated, such as capitalizing interest or overhead instead of expensing it, are not visible in the reconciliation and cannot be restated.</li>
+      <li><b>AFFO needs recurring capex.</b> Several companies (Essex, AvalonBay, Equity Residential, Centerspace) do not publish it quarterly, so their restated AFFO shows "–".</li>
+      <li><b>AI reads, code checks.</b> Every quarter's extracted lines must add up to the company's reported totals and per-share figures; a quarter that does not tie is flagged. The AI also sorts each line into an adjustment type by its label, so check the label in the ledger when a classification matters.</li>
+      <li><b>GAAP data gaps.</b> GAAP figures come from SEC structured data, which can lag the latest filing by a few weeks, and some companies tag dividends only annually. Fourth quarters are derived as the full year minus nine months.</li>
+      <li><b>Scores are relative.</b> The scorecard ranks about ten peers against each other; it has no valuation inputs (stock prices), and its weights are a choice you make.</li>
+    </ul>
   </section>
 
   <footer>
