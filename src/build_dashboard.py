@@ -96,6 +96,8 @@ def build(extract_dir: Path, out: Path = OUT, gaap_dir: Path | None = None) -> P
     html = html.replace("/*__DATA__*/[]", json.dumps(data, separators=(",", ":")))
     gaap = gaap_table(gaap_dir or config.OUTPUT_DIR / "gaap")
     html = html.replace("/*__GAAP__*/{}", json.dumps(gaap, separators=(",", ":")))
+    meta = {t: {"coverage": v["coverage"]} for t, v in config.REITS.items() if v.get("coverage")}
+    html = html.replace("/*__REIT_META__*/{}", json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
     html = html.replace("/*__DEFINITION__*/{}", json.dumps(DEFINITION, separators=(",", ":")))
     html = html.replace("/*__RESTATE_JS__*/", (config.ROOT / "dashboard" / "restate.js").read_text(encoding="utf-8"))
     tick = sorted({d["ticker"] for d in data}); qs = sorted({d["quarter"] for d in data})

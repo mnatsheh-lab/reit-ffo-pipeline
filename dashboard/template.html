@@ -62,6 +62,9 @@ header p { margin: 0; color: var(--muted); max-width: 68ch; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .jump a { color: var(--accent); text-decoration: none; }
 .jump a:hover { text-decoration: underline; }
+.coverage { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--applied); background: var(--applied-soft); border-radius: 0 6px 6px 0; font-size: 0.92rem; line-height: 1.5; color: var(--ink); max-width: 95ch; }
+.coverage b { font-weight: 600; }
+.coverage a { color: var(--applied); }
 .summary .story { font-size: 1.02rem; line-height: 1.55; margin: 0 0 10px; max-width: 95ch; }
 .status { font: 600 0.78rem var(--f-body); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .status.ok { background: var(--accent-soft); color: var(--accent); }
@@ -327,6 +330,7 @@ footer p { margin: 0; max-width: 90ch; }
     <section class="panel summary" aria-labelledby="summary-title">
       <div class="panel-head"><h2 id="summary-title">What this quarter says</h2><span class="status" id="status"></span></div>
       <p class="story" id="story"></p>
+      <p class="coverage" id="coverage" hidden></p>
       <ul class="review" id="review"></ul>
       <p class="prov" id="prov"></p>
     </section>
@@ -491,6 +495,7 @@ footer p { margin: 0; max-width: 90ch; }
 const DATA = /*__DATA__*/[];
 const DEF = /*__DEFINITION__*/{};
 const GAAP = /*__GAAP__*/{};
+const META = /*__REIT_META__*/{};   // per-REIT notes, e.g. why its history starts or ends early
 const STORE_KEY = "ffo-rules-v2";
 const BASE_PRESET = DEF.default_preset || Object.keys(DEF.presets)[0];
 let rules = rulesFromPreset(BASE_PRESET, DEF);
@@ -879,6 +884,17 @@ function summary(d) {
     if (n < 5) t += `It isn’t ranked on the scorecard: it has ${n} quarter${n === 1 ? "" : "s"} of history, and the scorecard needs five for year-over-year growth.`;
   }
   $("story").innerHTML = t;
+  // why this REIT's history is shorter than the full period, said outright
+  const sr = series(d.ticker), first = sr[0].quarter, last = sr[sr.length - 1].quarter;
+  const p0 = quarters[0], p1 = quarters[quarters.length - 1], why = META[d.ticker]?.coverage;
+  const cov = $("coverage");
+  if (first === p0 && last === p1) { cov.hidden = true; cov.innerHTML = ""; }
+  else {
+    cov.hidden = false;
+    cov.innerHTML = `<b>Data covers ${first === last ? qLabel(first) : qLabel(first) + " – " + qLabel(last)} only (${sr.length} quarter${sr.length === 1 ? "" : "s"} of the ${quarters.length} from ${qLabel(p0)} to ${qLabel(p1)}).</b> ` +
+      (why ? `${esc(why.why)} <a href="${esc(why.source)}" target="_blank" rel="noopener">Source</a>`
+           : `The company did not report as a listed apartment REIT for the rest of the period.`);
+  }
   const { sev, note } = reviewItems(d);
   $("status").className = "status " + (sev.length ? "review" : "ok");
   $("status").textContent = sev.length ? "Review recommended" : "Ready to use";
@@ -1052,7 +1068,7 @@ function grid() {
         <path d="${path(cons)}" fill="none" stroke="var(--series-cons)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
       </svg>
       <span class="stat"><span>${first.quarter.replace("Q", " Q")} – ${lastRow.quarter.replace("Q", " Q")}</span><span>${avg == null ? "" : "avg " + (avg < 0 ? "−" : "+") + Math.abs(avg * 100).toFixed(0) + "%"}</span></span>
-      ${ended ? `<span class="gone">No longer listed or no longer multifamily</span>` : ""}
+      ${ended || META[t]?.coverage ? `<span class="gone">${esc(META[t]?.coverage?.short || "No longer reporting")}</span>` : ""}
     </button>`;
   }).join("");
 }
