@@ -70,14 +70,15 @@ def metrics_for(t: str, ffo: dict, gaap: dict, end: Quarter) -> tuple[dict, dict
     ps = lambda q: f.get(q, {}).get("conservative_core_ffo_ps")
     gv = lambda q, k: g.get(q, {}).get(k)
 
-    # growth: trailing four quarters vs the four before
-    w = _window(lambda q: ps(q) is not None and ps(str(_back(_q(q), 4))) is not None, end)
-    if w:
-        # median of the four year-over-year quarterly changes: one-off charges the conservative definition
-        # keeps in earnings would otherwise swing a trailing-sum growth rate (a bad year-ago quarter looks like growth)
-        ch = sorted((ps(q) - ps(str(_back(_q(q), 4)))) / ps(str(_back(_q(q), 4))) for q in w if ps(str(_back(_q(q), 4))) > 0)
-        m["ffo_growth"] = (ch[len(ch) // 2] if len(ch) % 2 else (ch[len(ch) // 2 - 1] + ch[len(ch) // 2]) / 2) if len(ch) >= 3 else None
-        asof["ffo_growth"] = w[-1]
+    # growth: median of the year-over-year changes in the last four quarters that have a year-ago quarter
+    # (two at least). A median, because one-off charges the definition keeps in earnings would otherwise swing
+    # a trailing-sum growth rate (a bad year-ago quarter looks like growth).
+    last4 = [str(_back(end, i)) for i in range(4)]
+    ch = sorted((ps(q) - ps(str(_back(_q(q), 4)))) / ps(str(_back(_q(q), 4)))
+                for q in last4 if ps(q) is not None and (ps(str(_back(_q(q), 4))) or 0) > 0)
+    if len(ch) >= 2:
+        m["ffo_growth"] = ch[len(ch) // 2] if len(ch) % 2 else (ch[len(ch) // 2 - 1] + ch[len(ch) // 2]) / 2
+        asof["ffo_growth"] = str(end)
     w = _window(lambda q: gv(q, "revenue") and gv(str(_back(_q(q), 4)), "revenue"), end)
     if w:
         now, then = sum(gv(q, "revenue") for q in w), sum(gv(str(_back(_q(q), 4)), "revenue") for q in w)

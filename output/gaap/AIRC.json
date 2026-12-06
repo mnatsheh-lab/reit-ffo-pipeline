@@ -2,7 +2,7 @@
  "ticker": "AIRC",
  "cik": 1820877,
  "entity": "APARTMENT INCOME REIT CORP.",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -38,6 +38,16 @@
     "form": "10-Q",
     "accn": "0000950170-22-007450",
     "filed": "2022-05-04"
+   },
+   "dividends_ps": {
+    "value": 0.435,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
    },
    "interest_expense": {
     "value": 36025000,
@@ -89,6 +99,16 @@
     "accn": "0000950170-22-013536",
     "filed": "2022-08-01"
    },
+   "dividends_ps": {
+    "value": 0.435,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 33657000,
     "derived": false,
@@ -139,6 +159,16 @@
     "accn": "0000950170-22-022263",
     "filed": "2022-11-07"
    },
+   "dividends_ps": {
+    "value": 0.435,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 30530000,
     "derived": false,
@@ -186,6 +216,16 @@
     "value": 372669000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
+   "dividends_ps": {
+    "value": 0.435,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0001628280-24-005283",
     "filed": "2024-02-16"
@@ -240,6 +280,16 @@
     "accn": "0000950170-23-016750",
     "filed": "2023-05-02"
    },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 22107000,
     "derived": false,
@@ -289,6 +339,16 @@
     "form": "10-Q",
     "accn": "0001628280-23-026156",
     "filed": "2023-07-31"
+   },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
    },
    "interest_expense": {
     "value": 26027000,
@@ -340,6 +400,16 @@
     "accn": "0001628280-23-036818",
     "filed": "2023-11-06"
    },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 32656000,
     "derived": false,
@@ -387,6 +457,16 @@
     "value": 329279000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0001628280-24-005283",
     "filed": "2024-02-16"
@@ -441,6 +521,16 @@
     "accn": "0001628280-24-021680",
     "filed": "2024-05-08"
    },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 36187000,
     "derived": false,
@@ -490,6 +580,16 @@
     "form": "10-Q",
     "accn": "0001628280-23-026156",
     "filed": "2023-07-31"
+   },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
    },
    "interest_expense": {
     "value": 37554000,
@@ -541,6 +641,16 @@
     "accn": "0001628280-23-036818",
     "filed": "2023-11-06"
    },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
    "interest_expense": {
     "value": 22888000,
     "derived": false,
@@ -588,6 +698,16 @@
     "value": -16256000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "form": "10-K",
+    "accn": "0001628280-24-005283",
+    "filed": "2024-02-16"
+   },
+   "dividends_ps": {
+    "value": 0.45,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0001628280-24-005283",
     "filed": "2024-02-16"

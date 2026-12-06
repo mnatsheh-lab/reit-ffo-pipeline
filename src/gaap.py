@@ -38,15 +38,16 @@ METRICS: dict[str, dict] = {
                 "concepts": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
                              "OperatingLeaseLeaseIncome", "RealEstateRevenueNet", "OperatingLeasesIncomeStatementLeaseRevenue",
                              "RevenueFromContractWithCustomerIncludingAssessedTax"],
-                "prefer": "largest"},   # contract revenue is often only a REIT's small non-lease revenue
+                "prefer": "largest", "smooth_check": True},   # contract revenue is often only a REIT's small non-lease revenue
     "net_income_common": {"label": "Net income to common shareholders", "unit": "USD", "kind": "duration",
                           "concepts": ["NetIncomeLossAvailableToCommonStockholdersDiluted",
                                        "NetIncomeLossAvailableToCommonStockholdersBasic", "NetIncomeLoss"]},
     "dividends_ps": {"label": "Dividends declared per share", "unit": "USD/shares", "kind": "duration", "per_share": True,
-                     "concepts": ["CommonStockDividendsPerShareDeclared", "CommonStockDividendsPerShareCashPaid"]},
+                     "concepts": ["CommonStockDividendsPerShareDeclared", "CommonStockDividendsPerShareCashPaid"],
+                     "annual_fill": True},
     "interest_expense": {"label": "Interest expense", "unit": "USD", "kind": "duration",
                          "concepts": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt",
-                                      "InterestExpenseOperating", "FinancingInterestExpense"]},
+                                      "InterestExpenseOperating", "FinancingInterestExpense"], "smooth_check": True},
     "total_debt": {"label": "Total debt", "unit": "USD", "kind": "instant",
                    "concepts": ["LongTermDebt", "DebtInstrumentCarryingAmount", "DebtLongtermAndShorttermCombinedAmount",
                                 ("SecuredDebt", "UnsecuredDebt"), "NotesPayable", "SecuredDebt"],
@@ -149,7 +150,38 @@ def metrics_for(facts: dict, quarters: list[Quarter]) -> dict[str, dict]:
                         v["approx"] = True
                     out[str(q)][name] = v
                     break
+        if spec.get("annual_fill"):
+            _annual_fill(facts, spec, quarters, out, name)
+        if spec.get("smooth_check"):
+            _drop_implausible(quarters, out, name)
     return out
+
+
+def _annual_fill(facts: dict, spec: dict, quarters: list[Quarter], out: dict, name: str) -> None:
+    """Some companies tag a per-share amount (dividends) only for the full year. Fill a missing
+    quarter with a quarter of that year's figure, marked derived and approximate."""
+    for c in spec["concepts"]:
+        rows = _facts(facts, c, spec["unit"])
+        for q in quarters:
+            if name in out[str(q)]:
+                continue
+            for f in rows:
+                if f.get("start") and 350 <= (_d(f["end"]) - _d(f["start"])).days <= 380 and _near(_d(f["end"]), Quarter(q.year, 4).period_end):
+                    out[str(q)][name] = {"value": round(f["val"] / 4, 6), "derived": True, "approx": True, "annual": True, **_src(f, c)}
+                    break
+
+
+def _drop_implausible(quarters: list[Quarter], out: dict, name: str, tol: float = 0.3) -> None:
+    """A quarter derived as full year minus nine months can be wrong when the two filings tag the
+    item differently. Drop a derived value more than 30% away from both neighbouring quarters."""
+    keys = [str(q) for q in quarters]
+    for i, k in enumerate(keys):
+        v = out[k].get(name)
+        if not v or not v["derived"]:
+            continue
+        nb = [out[keys[j]][name]["value"] for j in (i - 1, i + 1) if 0 <= j < len(keys) and name in out[keys[j]]]
+        if nb and all(abs(v["value"] - n) > tol * abs(n) for n in nb if n):
+            del out[k][name]
 
 
 def collect(tickers: list[str] | None = None, edgar: EdgarClient | None = None) -> dict[str, dict]:

@@ -2,7 +2,7 @@
  "ticker": "EQR",
  "cik": 906107,
  "entity": "Vivmark Residential",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -240,6 +240,16 @@
     "accn": "0000950170-23-015831",
     "filed": "2023-04-28"
    },
+   "dividends_ps": {
+    "value": 0.625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000950170-25-019894",
+    "filed": "2025-02-13"
+   },
    "interest_expense": {
     "value": 72792000,
     "derived": false,
@@ -289,6 +299,16 @@
     "form": "10-Q",
     "accn": "0000950170-23-037206",
     "filed": "2023-08-02"
+   },
+   "dividends_ps": {
+    "value": 0.625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000950170-25-019894",
+    "filed": "2025-02-13"
    },
    "interest_expense": {
     "value": 71889000,
@@ -340,6 +360,16 @@
     "accn": "0000950170-23-058214",
     "filed": "2023-11-02"
    },
+   "dividends_ps": {
+    "value": 0.625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000950170-25-019894",
+    "filed": "2025-02-13"
+   },
    "interest_expense": {
     "value": 72412000,
     "derived": false,
@@ -375,18 +405,20 @@
     "filed": "2025-02-13",
     "approx": true
    },
-   "revenue": {
-    "value": 1058482000,
-    "derived": true,
-    "concept": "OperatingLeaseLeaseIncome",
-    "form": "10-K",
-    "accn": "0001193125-26-051433",
-    "filed": "2026-02-13"
-   },
    "net_income_common": {
     "value": 163534000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000950170-25-019894",
+    "filed": "2025-02-13"
+   },
+   "dividends_ps": {
+    "value": 0.625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000950170-25-019894",
     "filed": "2025-02-13"
@@ -441,6 +473,16 @@
     "accn": "0000950170-24-052144",
     "filed": "2024-05-02"
    },
+   "dividends_ps": {
+    "value": 0.6625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001193125-26-051433",
+    "filed": "2026-02-13"
+   },
    "interest_expense": {
     "value": 66401000,
     "derived": false,
@@ -490,6 +532,16 @@
     "form": "10-Q",
     "accn": "0000950170-24-089300",
     "filed": "2024-08-01"
+   },
+   "dividends_ps": {
+    "value": 0.6625,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001193125-26-051433",
+    "filed": "2026-02-13"
    },
    "interest_expense": {
     "value": 65590000,

@@ -254,7 +254,7 @@ header.topbar .brand { align-self: center; }
 .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .tabpanel { display: grid; gap: 22px; }
 .tabpanel[hidden] { display: none; }
-table.score:not(.raw) th:nth-child(n+8), table.score:not(.raw) td:nth-child(n+8) { display: none; }
+table.score:not(.raw) .rawcol { display: none; }
 details.more { padding: 14px 18px; }
 details.more > summary { cursor: pointer; list-style: none; }
 details.more > summary::-webkit-details-marker { display: none; }
@@ -775,11 +775,12 @@ const LIVE = (t, q) => byKey.get(t + "-" + q);
 function scMetrics(t, end, R = LIVE) {
   const rec = (q) => R(t, q), ps = (q) => rec(q)?.cons_core_ps ?? null, g = (q, m) => gv(t, q, m)?.v ?? null;
   const m = {}, sum = (a) => a.reduce((x, y) => x + y, 0);
-  let w = scWindow((q) => ps(q) != null && ps(backQ(q, 4)) != null, end);
-  if (w) {
-    const ch = w.filter((q) => ps(backQ(q, 4)) > 0).map((q) => (ps(q) - ps(backQ(q, 4))) / ps(backQ(q, 4))).sort((a, b) => a - b);
-    if (ch.length >= 3) m.ffo_growth = ch.length % 2 ? ch[(ch.length - 1) / 2] : (ch[ch.length / 2 - 1] + ch[ch.length / 2]) / 2;
-  }
+  // median of the year-over-year changes in the last four quarters that have a year-ago quarter (two at least:
+  // the data starts in Q1 2022, so the first year has none)
+  const ch = [0, 1, 2, 3].map((i) => backQ(end, i)).filter((q) => ps(q) != null && ps(backQ(q, 4)) > 0)
+    .map((q) => (ps(q) - ps(backQ(q, 4))) / ps(backQ(q, 4))).sort((a, b) => a - b);
+  if (ch.length >= 2) m.ffo_growth = ch.length % 2 ? ch[(ch.length - 1) / 2] : (ch[ch.length / 2 - 1] + ch[ch.length / 2]) / 2;
+  let w;
   w = scWindow((q) => g(q, "revenue") && g(backQ(q, 4), "revenue"), end);
   if (w) m.revenue_growth = (sum(w.map((q) => g(q, "revenue"))) - sum(w.map((q) => g(backQ(q, 4), "revenue")))) / Math.abs(sum(w.map((q) => g(backQ(q, 4), "revenue"))));
   w = scWindow((q) => rec(q)?.cons_core != null && g(q, "interest_expense"), end);
@@ -818,10 +819,18 @@ function scorecard() {
   const { raw, sc, used, order } = scoreGroup(end);
   const f = (k, v) => v == null ? "–" : k === "interest_coverage" ? v.toFixed(1) + "x" : pct(v, !["debt_to_assets", "payout"].includes(k));
   const cell = (v) => v == null ? `<td class="pil na">–</td>` : `<td class="pil">${v.toFixed(0)}</td>`;
-  $("score-table").innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">REIT</th><th scope="col">Score</th>${PILLARS.map((p) => `<th scope="col">${p}</th>`).join("")}${Object.values(SC_METRICS).map(([l]) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>` +
-    order.map((t, i) => `<tr data-t="${t}" aria-current="${t === state.ticker}"><td>${i + 1}</td><td><b>${t}</b></td><td class="sc"><span class="bar" style="width:${(sc[t].overall * 0.6).toFixed(0)}px"></span>${sc[t].overall.toFixed(0)}</td>${PILLARS.map((p) => cell(sc[t].p[p])).join("")}${Object.keys(SC_METRICS).map((k) => `<td${raw[t][k] == null ? ' class="na"' : ""}>${f(k, raw[t][k])}</td>`).join("")}</tr>`).join("") + "</tbody>";
-  $("score-note").textContent = `${order.length} REITs reporting in ${qLabel(end)} · last four quarters · 100 = best of the group. Click a REIT to open it.`;
-  $("score-how").textContent = `Each metric is scored 0–100 against the REITs reporting that quarter (best = 100) and averaged into four pillars; the overall score combines the pillars by your percentage weights, scaling the others up when a REIT has no score for a pillar. FFO figures follow your rules (${metric("core")}). Growth is the median of the four year-over-year quarterly changes, so one unusual quarter can't drive it.${used.includes("definition_gap") ? "" : " Earnings quality only scores once your rules differ from the companies' own."} A dash means the filings don't disclose it, or (definition gap) the company publishes no adjusted FFO.`;
+  // a pillar or metric no REIT has this quarter is left out rather than shown as a column of dashes
+  const pils = PILLARS.filter((p) => order.some((t) => sc[t].p[p] != null));
+  const mets = Object.keys(SC_METRICS).filter((k) => order.some((t) => raw[t][k] != null && (k !== "definition_gap" || used.includes(k))));
+  $("score-table").innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">REIT</th><th scope="col">Score</th>${pils.map((p) => `<th scope="col">${p}</th>`).join("")}${mets.map((k) => `<th scope="col" class="rawcol">${SC_METRICS[k][0]}</th>`).join("")}</tr></thead><tbody>` +
+    order.map((t, i) => `<tr data-t="${t}" aria-current="${t === state.ticker}"><td>${i + 1}</td><td><b>${t}</b></td><td class="sc"><span class="bar" style="width:${(sc[t].overall * 0.6).toFixed(0)}px"></span>${sc[t].overall.toFixed(0)}</td>${pils.map((p) => cell(sc[t].p[p])).join("")}${mets.map((k) => `<td class="rawcol${raw[t][k] == null ? " na" : ""}">${f(k, raw[t][k])}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  const missingP = PILLARS.filter((p) => !pils.includes(p)), missingM = Object.keys(SC_METRICS).filter((k) => !mets.includes(k));
+  const why = { "Earnings quality": "it measures how far each company’s own adjusted FFO sits above yours, so it is zero for everyone until you change a rule",
+                Growth: "the data starts in Q1 2022, so there are no year-ago figures to compare until 2023",
+                ffo_growth: "the data starts in Q1 2022, so there is no year-ago FFO to compare until Q1 2023" };
+  $("score-note").textContent = `${order.length} REITs reporting in ${qLabel(end)} · last four quarters · 100 = best of the group. Click a REIT to open it.` +
+    (missingP.length || missingM.includes("ffo_growth") ? " Not scored this quarter: " + [...missingP.map((p) => `${p} (${why[p] || "no data"})`), ...(missingM.includes("ffo_growth") && pils.includes("Growth") ? [`FFO growth (${why.ffo_growth})`] : [])].join("; ") + "." : "");
+  $("score-how").textContent = `Each metric is scored 0–100 against the REITs reporting that quarter (best = 100) and averaged into four pillars; the overall score combines the pillars by your percentage weights, scaling the others up when a REIT has no score for a pillar. FFO figures follow your rules (${metric("core")}). Growth is the median of the four year-over-year quarterly changes, so one unusual quarter can't drive it.${used.includes("definition_gap") ? "" : " Earnings quality only scores once your rules differ from the companies' own."} A dash means that company doesn’t disclose the figure in its SEC data for these quarters (for example, Clipper tags no per-share dividends), or (definition gap) publishes no adjusted FFO. Dividends tagged only for the full year are split evenly across its quarters.`;
   weightsTotal();
 }
 weightsUI();

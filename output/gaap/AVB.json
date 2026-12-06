@@ -2,7 +2,7 @@
  "ticker": "AVB",
  "cik": 915912,
  "entity": "AVALONBAY COMMUNITIES,\u00a0INC.",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -210,6 +210,16 @@
     "value": 335221000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000915912-24-000004",
+    "filed": "2024-02-23"
+   },
+   "dividends_ps": {
+    "value": 1.59,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000915912-24-000004",
     "filed": "2024-02-23"
@@ -439,6 +449,16 @@
     "accn": "0000915912-25-000005",
     "filed": "2025-02-27"
    },
+   "dividends_ps": {
+    "value": 1.59,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000915912-25-000005",
+    "filed": "2025-02-27"
+   },
    "interest_expense": {
     "value": 57461000,
     "derived": true,
@@ -660,6 +680,16 @@
     "value": 241969000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000915912-26-000004",
+    "filed": "2026-02-27"
+   },
+   "dividends_ps": {
+    "value": 1.65,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000915912-26-000004",
     "filed": "2026-02-27"
@@ -889,6 +919,16 @@
     "accn": "0000915912-26-000004",
     "filed": "2026-02-27"
    },
+   "dividends_ps": {
+    "value": 1.7,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000915912-26-000004",
+    "filed": "2026-02-27"
+   },
    "interest_expense": {
     "value": 58976000,
     "derived": true,
@@ -1110,6 +1150,16 @@
     "value": 165985000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000915912-26-000004",
+    "filed": "2026-02-27"
+   },
+   "dividends_ps": {
+    "value": 1.75,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000915912-26-000004",
     "filed": "2026-02-27"

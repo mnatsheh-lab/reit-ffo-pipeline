@@ -2,7 +2,7 @@
  "ticker": "VRE",
  "cik": 924901,
  "entity": "VERIS RESIDENTIAL, INC.",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -222,14 +222,6 @@
     "accn": "0001562762-22-000051",
     "filed": "2022-02-23",
     "approx": true
-   },
-   "interest_expense": {
-    "value": -1859000,
-    "derived": true,
-    "concept": "InterestExpense",
-    "form": "10-K",
-    "accn": "0000924901-24-000006",
-    "filed": "2024-02-21"
    },
    "total_debt": {
     "value": 2400000000,
@@ -474,6 +466,16 @@
     "accn": "0000924901-24-000020",
     "filed": "2024-04-24"
    },
+   "dividends_ps": {
+    "value": 0.0125,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000924901-25-000011",
+    "filed": "2025-02-24"
+   },
    "interest_expense": {
     "value": 22014000,
     "derived": false,
@@ -523,6 +525,16 @@
     "form": "10-Q",
     "accn": "0000924901-24-000044",
     "filed": "2024-07-24"
+   },
+   "dividends_ps": {
+    "value": 0.0125,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000924901-25-000011",
+    "filed": "2025-02-24"
    },
    "interest_expense": {
     "value": 21692000,

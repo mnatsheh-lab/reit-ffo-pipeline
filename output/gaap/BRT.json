@@ -2,7 +2,7 @@
  "ticker": "BRT",
  "cik": 14846,
  "entity": "BRT APARTMENTS CORP.",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -209,6 +209,16 @@
     "value": -1225000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000014846-23-000005",
+    "filed": "2023-03-15"
+   },
+   "dividends_ps": {
+    "value": 0.225,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000014846-23-000005",
     "filed": "2023-03-15"
@@ -437,6 +447,16 @@
     "accn": "0000014846-24-000019",
     "filed": "2024-03-14"
    },
+   "dividends_ps": {
+    "value": 0.245,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000014846-24-000019",
+    "filed": "2024-03-14"
+   },
    "interest_expense": {
     "value": 5520000,
     "derived": false,
@@ -657,6 +677,16 @@
     "value": -2422000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000014846-25-000005",
+    "filed": "2025-03-12"
+   },
+   "dividends_ps": {
+    "value": 0.25,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000014846-25-000005",
     "filed": "2025-03-12"
@@ -885,6 +915,16 @@
     "accn": "0000014846-26-000007",
     "filed": "2026-03-13"
    },
+   "dividends_ps": {
+    "value": 0.25,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0000014846-25-000005",
+    "filed": "2025-03-12"
+   },
    "interest_expense": {
     "value": 5828000,
     "derived": false,
@@ -1106,6 +1146,16 @@
     "value": -4105000,
     "derived": true,
     "concept": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+    "form": "10-K",
+    "accn": "0000014846-26-000007",
+    "filed": "2026-03-13"
+   },
+   "dividends_ps": {
+    "value": 0.25,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
     "form": "10-K",
     "accn": "0000014846-26-000007",
     "filed": "2026-03-13"

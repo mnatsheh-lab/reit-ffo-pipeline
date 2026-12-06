@@ -2,7 +2,7 @@
  "ticker": "IRT",
  "cik": 1466085,
  "entity": "INDEPENDENCE REALTY TRUST, INC.",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-06",
  "first_quarter": "2022Q1",
  "metrics": {
   "eps_diluted": "Diluted EPS",
@@ -212,6 +212,16 @@
     "form": "10-K",
     "accn": "0001466085-23-000024",
     "filed": "2023-02-23"
+   },
+   "dividends_ps": {
+    "value": 0.12,
+    "derived": true,
+    "approx": true,
+    "annual": true,
+    "concept": "CommonStockDividendsPerShareDeclared",
+    "form": "10-K",
+    "accn": "0001466085-24-000023",
+    "filed": "2024-02-28"
    },
    "interest_expense": {
     "value": 10757000,
