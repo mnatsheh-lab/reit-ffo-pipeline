@@ -24,6 +24,19 @@ def page_ref(x: dict) -> str:
     return x.get("page_printed") or (f"seq {x['page_seq']}" if x.get("page_seq") else "")
 
 
+def _found_by() -> dict:
+    """How each filing was found ('rules' or 'agent'), from the collection manifest when it is present
+    (it stays on the machine that collected; the dashboard simply omits the detail without it)."""
+    p = config.OUTPUT_DIR / "collection_manifest.json"
+    try:
+        return {(r["ticker"], r["quarter"]): r.get("method") for r in json.loads(p.read_text(encoding="utf-8"))}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+FOUND_BY = _found_by()
+
+
 def record(d: dict) -> dict:
     e = d["extraction"]
     r = restate(e)          # always recomputed from the stored extraction with the current rules
@@ -33,6 +46,8 @@ def record(d: dict) -> dict:
         "period_end": d["period_end"], "url": d["source"]["url"], "filename": d["source"]["filename"],
         "shares": e["diluted_shares"]["amount"], "shares_label": e["diluted_shares"]["label"],
         "shares_page": page_ref(e["diluted_shares"]),
+        "shares_implied": "IMPLIED" in (e["diluted_shares"].get("label") or "").upper(),
+        "model": e.get("model"), "stage": e.get("stage"), "found_by": FOUND_BY.get((d["ticker"], d["quarter"])),
         "start": line(e["starting_line"]),
         "ffo_lines": [line(x, category=x["category"]) for x in e.get("ffo_adjustments", []) if x["amount"]],
         "ffo": line(e["ffo_total"]),

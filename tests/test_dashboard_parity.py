@@ -55,15 +55,16 @@ class ParityTests(unittest.TestCase):
 
     def test_presets_mean_what_they_say(self):
         """'NAREIT FFO only' must equal NAREIT FFO; 'As reported' must equal the company's own core metric
-        wherever the company's core section is fully captured and nothing sits in its AFFO section."""
+        for every quarter where the company reports one."""
         for p in sorted((ROOT / "output" / "extractions").glob("*.json")):
             e = json.loads(p.read_text())["extraction"]
             nareit = restate(e, preset_rules("NAREIT FFO only"))
-            moved = [l for sec, l in __import__("src.restate", fromlist=["rule_lines"]).rule_lines(e) if sec == "affo" and l["amount"]]
+            from src.restate import feeds_core, rule_lines
             self.assertAlmostEqual(nareit["conservative_core_ffo"],
-                                   e["ffo_total"]["amount"] + sum(l["amount"] for sec, l in __import__("src.restate", fromlist=["rule_lines"]).rule_lines(e) if l["category"] == "noncontrolling_interest"),
+                                   e["ffo_total"]["amount"] + sum(l["amount"] for sec, l in rule_lines(e)
+                                                                  if l["category"] == "noncontrolling_interest" and feeds_core(e, sec)),
                                    delta=0.5, msg=p.name)
-            if e.get("core_total") and not moved:
+            if e.get("core_total"):      # As reported reproduces the company's own core figure, every quarter
                 reported = restate(e, preset_rules("As reported"))
                 self.assertAlmostEqual(reported["conservative_core_ffo"], e["core_total"]["amount"], delta=1.5, msg=p.name)
 

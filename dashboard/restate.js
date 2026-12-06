@@ -4,7 +4,8 @@ function restateRecord(rec, rules, def) {
   const flags = rec.validation_failed ? ["Extraction did not tie to reported totals"] : [];
   const shares = rec.shares;
   const steps = [];
-  let consCore = rec.ffo.amount;
+  let consCore = rec.ffo.amount, affoOnly = 0;
+  const feedsCore = (section) => section === "core" || !rec.core;   // see feeds_core in src/restate.py
   for (const line of rec.rule_lines) {
     const cat = line.category, amt = line.amount;
     const info = def.categories[cat] || def.categories.other;
@@ -22,7 +23,7 @@ function restateRecord(rec, rules, def) {
       if (amt !== 0 && (!def.categories[cat] || def.categories[cat].provisional) && t === info.default)
         flags.push("Review: '" + line.label + "' (" + cat + ") handled by a provisional rule");
     }
-    if (applied) consCore += amt;
+    if (applied) { if (feedsCore(line.section)) consCore += amt; else affoOnly += amt; }
     steps.push(Object.assign({}, line, { applied, effect: applied ? amt : 0, reason }));
   }
   let capex = [], capexSource = null;
@@ -40,7 +41,7 @@ function restateRecord(rec, rules, def) {
       flags.push("No recurring capex disclosed; AFFO not restated");
     }
   }
-  const consAffo = capex.length ? consCore + capex.reduce((a, c) => a + c.amount, 0) : null;
+  const consAffo = capex.length ? consCore + affoOnly + capex.reduce((a, c) => a + c.amount, 0) : null;
   const ps = (x) => (x == null || !shares ? null : Math.round((x / shares) * 1e4) / 1e4);
   return { steps, cons_core: consCore, cons_core_ps: ps(consCore), cons_affo: consAffo, cons_affo_ps: ps(consAffo),
            capex, capex_source: capexSource, flags };

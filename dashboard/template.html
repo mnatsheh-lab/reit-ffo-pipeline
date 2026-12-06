@@ -51,6 +51,34 @@ header p { margin: 0; color: var(--muted); max-width: 68ch; }
 .brand .word { font: 800 1.35rem/1 var(--f-body); letter-spacing: -0.02em; color: var(--ink); }
 .brand .word span { color: var(--accent); }
 .brand .tag { font-size: 0.82rem; color: var(--muted); border-left: 1px solid var(--rule); padding-left: 10px; }
+.audience { color: var(--ink) !important; }
+.how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.how li { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; color: var(--muted); background: var(--surface); }
+.how li b { color: var(--ink); }
+.who { display: inline-block; font: 600 0.68rem var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; margin-right: 6px; vertical-align: 1px; }
+.who.ai { background: var(--kept-soft); color: var(--kept); }
+.who.code { background: var(--applied-soft); color: var(--applied); }
+.who.you { background: var(--accent-soft); color: var(--accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.jump a { color: var(--accent); text-decoration: none; }
+.jump a:hover { text-decoration: underline; }
+.summary .story { font-size: 1.02rem; line-height: 1.55; margin: 0 0 10px; max-width: 95ch; }
+.status { font: 600 0.78rem var(--f-body); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.status.ok { background: var(--accent-soft); color: var(--accent); }
+.status.review { background: var(--warn-soft); color: var(--warn); }
+.review { margin: 0 0 10px; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.9rem; }
+.review li.sev { color: var(--ink); }
+.review li.note { color: var(--muted); }
+.prov { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.prov a { color: var(--accent); }
+table.scen { font-size: 0.9rem; }
+table.scen th, table.scen td { text-align: right; }
+table.scen th:first-child, table.scen td:first-child { text-align: left; }
+table.scen td.cur, table.scen th.cur { background: var(--accent-soft); }
+.gloss dl { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 8px 18px; margin: 0; font-size: 0.9rem; }
+.gloss dt { font-weight: 600; }
+.gloss dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { .gloss dl { grid-template-columns: 1fr; } .gloss dd { margin-bottom: 8px; } }
 .limits ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 90ch; }
 .limits li { color: var(--ink); }
 .limits li b { font-weight: 600; }
@@ -251,7 +279,14 @@ footer p { margin: 0; max-width: 90ch; }
       <span class="word">True<span>Core</span></span><span class="tag">REIT earnings, restated on one standard</span>
     </div>
     <h1>Multifamily FFO, restated on rules you choose</h1>
-    <p>Pick a REIT and a quarter. Every figure below is taken from the company's own SEC filing, shown with its line-item name and page, and restated in code on the rules below. The page opens on each company's own adjustments (As reported); change how any type of adjustment is treated and every REIT and quarter restates instantly.</p>
+    <p class="audience"><b>For</b> REIT analysts and investors comparing the 17 U.S.-listed apartment REITs. <b>The decision:</b> whose earnings are sustainable, whose dividends are safe, and whose “core” earnings to question.</p>
+    <ol class="how" aria-label="How it works">
+      <li><span class="who ai">AI</span><b>Find</b> each quarter’s earnings release on SEC EDGAR</li>
+      <li><span class="who ai">AI</span><b>Read</b> every reconciliation line as printed, with its page</li>
+      <li><span class="who code">Code</span><b>Check</b> the lines add up to the company’s reported totals</li>
+      <li><span class="who you">You</span><b>Decide</b> what counts; code restates every REIT the same way</li>
+    </ol>
+    <p>Pick a REIT and a quarter. The page opens on each company’s own adjustments (As reported); open the rules to change how any type of adjustment is treated, and every REIT and quarter restates instantly.</p>
     <div class="controls">
       <div class="field">
         <label for="reit">REIT</label>
@@ -263,6 +298,9 @@ footer p { margin: 0; max-width: 90ch; }
       </div>
     </div>
   </header>
+  <nav class="jump" aria-label="Sections">
+    <a href="#summary-title">Summary</a><a href="#scen-title">Scenarios</a><a href="#ledger-title">How it’s built</a><a href="#chart-title">Over time</a><a href="#score-title">Scorecard</a><a href="#table-title">Key metrics</a><a href="#gloss-title">Terms</a><a href="#limits-title">Limits</a>
+  </nav>
 
   <details class="panel rules" id="rules-panel">
     <summary><span class="eyebrow">Definition</span><span class="defname" id="def-name">As reported</span><span class="changes" id="def-changes"></span><span class="edit">Choose your own rules</span></summary>
@@ -278,7 +316,19 @@ footer p { margin: 0; max-width: 90ch; }
     </div>
   </details>
 
+  <section class="panel summary" aria-labelledby="summary-title">
+    <div class="panel-head"><h2 id="summary-title">What this quarter says</h2><span class="status" id="status"></span></div>
+    <p class="story" id="story"></p>
+    <ul class="review" id="review"></ul>
+    <p class="prov" id="prov"></p>
+  </section>
+
   <section class="figures" id="figures" aria-label="Headline figures, per diluted share"></section>
+
+  <section class="panel" aria-labelledby="scen-title">
+    <div class="panel-head"><h2 id="scen-title">Compare scenarios</h2><p class="note" id="scen-note"></p></div>
+    <div class="tablewrap"><table class="data metrics scen" id="scen-table"></table></div>
+  </section>
 
   <section class="panel" aria-labelledby="kpi-title">
     <div class="panel-head">
@@ -357,6 +407,21 @@ footer p { margin: 0; max-width: 90ch; }
       <span class="legend-row"><span class="key"><i class="reported"></i>Reported</span><span class="key"><i class="cons"></i><span id="grid-cons-label">Core FFO (restated)</span></span></span>
     </div>
     <div class="grid-reits" id="grid"></div>
+  </section>
+
+  <section class="panel gloss" aria-labelledby="gloss-title">
+    <div class="panel-head"><h2 id="gloss-title">What the terms mean</h2></div>
+    <dl>
+      <dt>FFO (funds from operations)</dt><dd>The REIT industry’s standard earnings measure: net income with real estate depreciation added back and gains or losses on property sales removed.</dd>
+      <dt>NAREIT FFO</dt><dd>FFO exactly as the industry body Nareit defines it. Every company reports it the same way, so it is the common baseline here.</dd>
+      <dt>Core FFO (and CFFO, Normalized FFO)</dt><dd>Each company’s own version of FFO after removing items it calls one-time, such as legal costs or storm damage. Every company chooses its own list.</dd>
+      <dt>AFFO</dt><dd>FFO minus the recurring capital spending needed to keep apartments competitive (carpets, appliances, roofs): closer to the cash available for dividends.</dd>
+      <dt>Restated figure</dt><dd>NAREIT FFO plus only the company adjustments your rules accept. Under As reported it equals the company’s own figure.</dd>
+      <dt>Definition gap</dt><dd>How much higher the company’s own Core FFO is than the restated figure. Zero under As reported.</dd>
+      <dt>Dividend payout</dt><dd>Dividends as a share of FFO (AFFO when available). Above 100% means paying out more than it earns.</dd>
+      <dt>Interest coverage</dt><dd>(Restated Core FFO + interest) ÷ interest, over four quarters: how many times earnings cover interest.</dd>
+      <dt>Debt to assets</dt><dd>Total debt divided by total assets at book value, from the 10-Q or 10-K.</dd>
+    </dl>
   </section>
 
   <section class="panel limits" aria-labelledby="limits-title">
@@ -648,8 +713,9 @@ function scWindow(have, end, n = 4, look = 4) {
   }
   return null;
 }
-function scMetrics(t, end) {
-  const rec = (q) => byKey.get(t + "-" + q), ps = (q) => rec(q)?.cons_core_ps ?? null, g = (q, m) => gv(t, q, m)?.v ?? null;
+const LIVE = (t, q) => byKey.get(t + "-" + q);
+function scMetrics(t, end, R = LIVE) {
+  const rec = (q) => R(t, q), ps = (q) => rec(q)?.cons_core_ps ?? null, g = (q, m) => gv(t, q, m)?.v ?? null;
   const m = {}, sum = (a) => a.reduce((x, y) => x + y, 0);
   let w = scWindow((q) => ps(q) != null && ps(backQ(q, 4)) != null, end);
   if (w) {
@@ -669,10 +735,9 @@ function scMetrics(t, end) {
   if (w) { const c = sum(w.map(ps)); if (c > 0) m.definition_gap = (sum(w.map(head)) - c) / c; }
   return m;
 }
-function scorecard() {
-  const end = state.quarter;
+function scoreGroup(end, R = LIVE) {
   const group = tickers.filter((t) => byKey.has(t + "-" + end) && series(t).length >= 5);
-  const raw = Object.fromEntries(group.map((t) => [t, scMetrics(t, end)]));
+  const raw = Object.fromEntries(group.map((t) => [t, scMetrics(t, end, R)]));
   const sc = Object.fromEntries(group.map((t) => [t, { m: {}, p: {} }]));
   const used = [];
   for (const [k, [, , hib]] of Object.entries(SC_METRICS)) {
@@ -688,6 +753,11 @@ function scorecard() {
     sc[t].overall = wsum ? ps_.reduce((a, p) => a + sc[t].p[p] * weights[p], 0) / wsum : null;
   });
   const order = group.filter((t) => sc[t].overall != null).sort((a, b) => sc[b].overall - sc[a].overall);
+  return { group, raw, sc, used, order };
+}
+function scorecard() {
+  const end = state.quarter;
+  const { raw, sc, used, order } = scoreGroup(end);
   const f = (k, v) => v == null ? "–" : k === "interest_coverage" ? v.toFixed(1) + "x" : pct(v, !["debt_to_assets", "payout"].includes(k));
   const cell = (v) => v == null ? `<td class="pil na">–</td>` : `<td class="pil">${v.toFixed(0)}</td>`;
   $("score-table").innerHTML = `<thead><tr><th scope="col">#</th><th scope="col">REIT</th><th scope="col">Score</th>${PILLARS.map((p) => `<th scope="col">${p}</th>`).join("")}${Object.values(SC_METRICS).map(([l]) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>` +
@@ -697,6 +767,92 @@ function scorecard() {
 }
 $("weights").addEventListener("change", (e) => { const sel = e.target.closest("select"); if (!sel) return; weights[sel.dataset.p] = Number(sel.value); try { localStorage.setItem(WKEY, JSON.stringify(weights)); } catch (err) {} scorecard(); });
 $("score-table").addEventListener("click", (e) => { const tr = e.target.closest("tbody tr"); if (tr) { state.ticker = tr.dataset.t; render(); } });
+
+// ---------- Summary, review status and provenance ----------
+const MODEL_NAMES = { "claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5" };
+const LARGE = 0.25;   // an adjustment this share of the company's core FFO or more is a "large item" to review
+function reviewItems(d) {
+  const sev = [], note = [];
+  if (!d.ties) sev.push("The extracted lines do not add up to the company’s reported totals. Check the filing before using this quarter.");
+  const base = Math.abs(d.core?.amount ?? d.ffo?.amount ?? 0);
+  const big = d.steps.filter((x) => base && Math.abs(x.amount) / base >= LARGE).sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))[0];
+  if (big) sev.push(`One adjustment is large: “${big.label}”, ${money(big.amount)} (p. ${big.page || "–"}), is ${pct(Math.abs(big.amount) / base, false)} of the company’s ${d.core ? "core FFO" : "FFO"}. Decide whether it is truly one-time before relying on this quarter.`);
+  if (d.shares_implied) sev.push("The share count is not printed in the filing; it is implied from reported FFO and FFO per share, so per-share figures may be off by a rounding step.");
+  if (d.stage === 2) note.push("The fast model’s first reading did not tie; the backup model read it, and the result ties.");
+  if (d.cons_affo_ps == null && rules.capex.deduct) note.push("Restated AFFO isn’t available: the company does not disclose recurring capital spending for this quarter.");
+  if (gv(d.ticker, d.quarter, "eps_diluted")?.a) note.push("GAAP EPS for a fourth quarter is the full year minus nine months, so it is approximate (≈).");
+  d.flags.filter((f) => f.startsWith("Review")).forEach((f) => note.push(f));
+  return { sev, note };
+}
+function summary(d) {
+  const nm = esc(d.name);
+  let t = "";
+  if (d.company_core_ps != null) {
+    const c2 = Math.round(d.company_core_ps * 100) / 100, n2 = Math.round(d.nareit_ps * 100) / 100;   // as displayed
+    const g = n2 > 0 ? (c2 - n2) / n2 : null;
+    const vs = g == null ? "" : g >= 1.5 ? `, ${(c2 / n2).toFixed(0)} times NAREIT FFO (${ps(d.nareit_ps)})`
+      : `, ${pct(Math.abs(g), false)} ${g >= 0 ? "above" : "below"} NAREIT FFO (${ps(d.nareit_ps)})`;
+    t += `${nm} reports ${esc(d.core_name)} of <b>${ps(d.company_core_ps)}</b> a share for ${qLabel(d.quarter)}${vs}. `;
+  } else {
+    t += `${nm} publishes no adjusted FFO; its headline figure for ${qLabel(d.quarter)} is NAREIT FFO of <b>${ps(d.nareit_ps)}</b> a share. `;
+  }
+  const top = d.steps.slice().sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount))[0];
+  if (top) t += `Its largest adjustment is “${esc(top.label)}”, ${money(top.amount)} (${ps(Math.abs(perShare(top.amount, d)))} a share, p. ${esc(top.page || "–")}), which your rules ${top.applied ? "exclude from earnings, as the company does" : "count in earnings"}. `;
+  t += `Under ${defName() === "Custom" ? "your custom rules" : "the " + esc(defName()) + " rules"}, restated Core FFO is <b>${ps(d.cons_core_ps)}</b>`;
+  if (d.company_core_ps != null && d.cons_core_ps != null) t += `, ${delta(d.cons_core_ps, d.company_core_ps)} vs the company’s figure`;
+  t += ". ";
+  const { order, sc } = scoreGroup(d.quarter);
+  const r = order.indexOf(d.ticker);
+  if (r >= 0) {
+    const pil = Object.entries(sc[d.ticker].p).sort((a, b) => b[1] - a[1]);
+    t += `On the scorecard it ranks <b>${r + 1} of ${order.length}</b> REITs this quarter${pil.length > 1 ? `, strongest on ${pil[0][0].toLowerCase()} and weakest on ${pil[pil.length - 1][0].toLowerCase()}` : ""}.`;
+  } else {
+    const n = series(d.ticker).length;
+    if (n < 5) t += `It isn’t ranked on the scorecard: it has ${n} quarter${n === 1 ? "" : "s"} of history, and the scorecard needs five for year-over-year growth.`;
+  }
+  $("story").innerHTML = t;
+  const { sev, note } = reviewItems(d);
+  $("status").className = "status " + (sev.length ? "review" : "ok");
+  $("status").textContent = sev.length ? "Review recommended" : "Ready to use";
+  $("review").innerHTML = sev.map((x) => `<li class="sev">${esc(x)}</li>`).join("") + note.map((x) => `<li class="note">${esc(x)}</li>`).join("");
+  const found = d.found_by === "agent" ? "Found by the AI agent" : d.found_by === "rules" ? "Found by filing rules (no AI)" : null;
+  $("prov").innerHTML = [`Source: <a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.filename)}</a> on SEC EDGAR`, found,
+    d.model ? `Read by ${esc(MODEL_NAMES[d.model] || d.model)}${d.stage === 2 ? " (backup model)" : ""}` : null,
+    d.ties ? "Ties to the company’s reported totals" : "Does not tie to reported totals"].filter(Boolean).join(" · ");
+}
+
+// ---------- Scenario comparison ----------
+const SNAP = {};
+function snapshot(name) {          // every record restated under a preset, cached (the data never changes)
+  if (!SNAP[name]) {
+    const r = rulesFromPreset(name, DEF), m = new Map();
+    DATA.forEach((d) => { const x = restateRecord(d, r, DEF); m.set(d.ticker + "-" + d.quarter, { ...d, cons_core: x.cons_core, cons_core_ps: x.cons_core_ps, cons_affo_ps: x.cons_affo_ps }); });
+    SNAP[name] = m;
+  }
+  return SNAP[name];
+}
+function scenarios(d) {
+  const cur = defName();
+  const cols = [["As reported", snapshot("As reported")], ["NAREIT FFO only", snapshot("NAREIT FFO only")]];
+  if (!DEF.presets[cur]) cols.push(["Your rules", byKey]);
+  const key = d.ticker + "-" + d.quarter;
+  const vals = cols.map(([n, m]) => {
+    const x = m.get(key), R = (t, q) => m.get(t + "-" + q), g = scoreGroup(d.quarter, R);
+    const r = g.order.indexOf(d.ticker);
+    return { n, core: x.cons_core_ps, affo: x.cons_affo_ps, rank: r >= 0 ? `${r + 1} of ${g.order.length}` : "–" };
+  });
+  const isCur = (n) => n === cur || (n === "Your rules" && !DEF.presets[cur]);
+  const th = vals.map((v) => `<th scope="col"${isCur(v.n) ? ' class="cur"' : ""}>${esc(v.n)}${isCur(v.n) ? " (showing)" : ""}</th>`).join("");
+  const td = (f) => vals.map((v) => `<td${isCur(v.n) ? ' class="cur"' : ""}>${f(v)}</td>`).join("");
+  $("scen-table").innerHTML = `<thead><tr><th scope="col">${esc(d.ticker)}, ${qLabel(d.quarter)}</th><th scope="col">Company’s own</th>${th}</tr></thead><tbody>
+    <tr><td>Core FFO per share</td><td>${ps(d.company_core_ps)}</td>${td((v) => ps(v.core))}</tr>
+    <tr><td>vs the company’s figure</td><td>–</td>${td((v) => d.company_core_ps != null && v.core != null ? delta(v.core, d.company_core_ps) : "–")}</tr>
+    <tr><td>AFFO per share</td><td>${ps(d.company_affo_ps)}</td>${td((v) => ps(v.affo))}</tr>
+    <tr><td>Scorecard rank</td><td>–</td>${td((v) => v.rank)}</tr></tbody>`;
+  $("scen-note").textContent = DEF.presets[cur]
+    ? "Change any rule to add a “Your rules” column. Ranks use equal weighting unless you changed the weights."
+    : "Your rules beside the two standard starting points. Ranks use the scorecard’s current weights.";
+}
 
 // ---------- Time series ----------
 function points(t) {
@@ -872,7 +1028,7 @@ function render() {
   $("reit").value = state.ticker;
   quarterOptions();
   $("quarter").value = state.quarter;
-  figures(d); kpis(d); formula(d); ledger(d); peers(); flags(d); chart(); scorecard(); metricsTable(); grid();
+  summary(d); figures(d); scenarios(d); kpis(d); formula(d); ledger(d); peers(); flags(d); chart(); scorecard(); metricsTable(); grid();
   try { history.replaceState(null, "", "#" + state.ticker + "-" + state.quarter); } catch (e) {}
 }
 
